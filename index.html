@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrickBreaker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="brandbar" aria-label="BrickBreaker branding">
+      <div>
+        <p class="kicker">Neon Arcade</p>
+        <h1 class="logo">BrickBreaker</h1>
+      </div>
+      <div class="brand-decor" aria-hidden="true">
+        <span class="dot dot-a"></span>
+        <span class="dot dot-b"></span>
+        <span class="dot dot-c"></span>
+      </div>
+    </section>
+
+    <header class="hud">
+      <div class="stat">Score: <span id="score">0</span></div>
+      <div class="stat">Lives: <span id="lives">3</span></div>
+      <div class="stat">Level: <span id="level">1</span></div>
+      <div class="stat">Combo: <span id="combo">x1</span></div>
+      <div class="stat pulse">Event: <span id="eventState">None</span></div>
+      <div class="controls">
+        <button id="soundBtn" class="hud-btn" type="button">Sound: On</button>
+        <button id="pauseBtn" class="hud-btn" type="button">Pause</button>
+        <button id="restartBtn" class="hud-btn" type="button">Restart</button>
+      </div>
+    </header>
+
+    <section class="canvas-wrap" aria-label="Brick Breaker game area">
+      <canvas id="gameCanvas" aria-label="Brick Breaker canvas"></canvas>
+      <div id="toast" class="toast" aria-live="polite"></div>
+
+      <div class="mobile-controls" aria-label="Mobile controls">
+        <button id="mobileLeft" class="mobile-btn" type="button" aria-label="Move left">◀</button>
+        <button id="mobileRight" class="mobile-btn" type="button" aria-label="Move right">▶</button>
+      </div>
+
+      <div id="startScreen" class="overlay visible" role="dialog" aria-modal="true">
+        <div class="card">
+          <h1>BrickBreaker</h1>
+          <p>Mouse, touch, or arrow keys to move. Build combos for huge scores.</p>
+          <button id="playBtn" class="primary-btn" type="button">Play</button>
+        </div>
+      </div>
+
+      <div id="pauseScreen" class="overlay" role="dialog" aria-modal="true">
+        <div class="card">
+          <h2>Paused</h2>
+          <p>Press P or click Resume to continue.</p>
+          <button id="resumeBtn" class="primary-btn" type="button">Resume</button>
+        </div>
+      </div>
+
+      <div id="endScreen" class="overlay" role="dialog" aria-modal="true">
+        <div class="card">
+          <h2 id="endTitle">Game Over</h2>
+          <p id="endMessage">Final Score: 0</p>
+          <button id="playAgainBtn" class="primary-btn" type="button">Play Again</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="legend">
+      <span><strong>Power-ups:</strong> Expand Paddle, Multi-ball, Slow Motion</span>
+      <span><strong>Objective:</strong> <span id="objective">Break all breakable bricks</span></span>
+      <span><strong>Keys:</strong> Left/Right arrows, P to pause</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
